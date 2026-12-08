@@ -80,6 +80,33 @@ function aman(teks) {
   div.textContent = teks;
   return div.innerHTML;
 }
+
+  const music = document.getElementById("alzahMusic");
+
+async function kontrolMusik(perintah) {
+  if (perintah.includes("open musik")) {
+    await music.play();
+    return "Musik sedang diputar 🎵";
+  }
+
+  if (perintah.includes("stop musik")) {
+    music.pause();
+    music.currentTime = 0;
+    return "Musik dihentikan ⏹️";
+  }
+
+  if (perintah.includes("pause musik")) {
+    music.pause();
+    return "Musik dijeda ⏸️";
+  }
+
+  if (perintah.includes("lanjut musik")) {
+    await music.play();
+    return "Musik dilanjutkan ▶️";
+  }
+
+  return null;
+}
 </script>
 <section style="padding:25px 15px;background:linear-gradient(135deg,#211532,#39204f);color:white;border-radius:22px;margin:20px 10px;font-family:Arial">
   <h2 style="text-align:center;color:#ffc9f2">♡ ALZAH GALLERY ♡</h2>
