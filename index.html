@@ -198,23 +198,5 @@ async function kontrolMusik(perintah) {
   </div>
 </section>
 </body>
-let hujanLove = null;
-
-function efekLove() {
-  if (hujanLove) return;
-
-  const warna = ["❤️","🧡","💛","💚","💙","💜","🩷"];
-
-  hujanLove = setInterval(() => {
-    const hati = document.createElement("div");
-    hati.className = "love";
-    hati.textContent = warna[Math.floor(Math.random() * warna.length)];
-    hati.style.left = Math.random() * 100 + "vw";
-    hati.style.animationDuration = (3 + Math.random() * 3) + "s";
-
-    document.body.appendChild(hati);
-    setTimeout(() => hati.remove(), 6000);
-  }, 150);
-}
 </script>
 </html>
