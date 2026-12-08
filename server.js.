@@ -1,1 +1,26 @@
 
+const express = require("express");
+const app = express();
+
+app.use(express.json());
+app.use(express.static("."));
+
+app.post("/chat", (req, res) => {
+  const pesan = req.body.message;
+
+  if (!pesan) {
+    return res.status(400).json({
+      error: "Pesan kosong"
+    });
+  }
+
+  res.json({
+    reply: "Halo! Pesan kamu diterima ALZAH AI: " + pesan
+  });
+});
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log("ALZAH AI aktif di port " + PORT);
+});
