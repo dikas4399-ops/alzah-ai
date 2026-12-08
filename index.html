@@ -61,7 +61,7 @@ async function kirim() {
   input.value = "";
 
   try {
-    const hasil = await fetch("/chat", {
+    const hasil = await fetch("/api/chat", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify({message: pesan})
