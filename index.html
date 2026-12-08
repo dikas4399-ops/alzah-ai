@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALZAH AI</title>
+<style>
+body {
+  background: #101827;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 20px;
+}
+h1 { color: #38bdf8; }
+#chat {
+  background: #1e293b;
+  padding: 15px;
+  height: 350px;
+  overflow-y: auto;
+  border-radius: 12px;
+  text-align: left;
+  margin-bottom: 15px;
+}
+input {
+  padding: 13px;
+  width: 65%;
+  border-radius: 8px;
+  border: none;
+}
+button {
+  padding: 13px;
+  background: #0284c7;
+  color: white;
+  border: none;
+  border-radius: 8px;
+}
+</style>
+</head>
+<body>
+
+<h1>ALZAH AI</h1>
+<p>Asisten digital kamu</p>
+
+<div id="chat">
+  <p>ALZAH AI: Halo! Ada yang bisa saya bantu?</p>
+</div>
+
+<input id="pesan" placeholder="Tulis pesan...">
+<button onclick="kirim()">Kirim</button>
+
+<script>
+async function kirim() {
+  const input = document.getElementById("pesan");
+  const chat = document.getElementById("chat");
+  const pesan = input.value.trim();
+
+  if (!pesan) return;
+
+  chat.innerHTML += "<p>Kamu: " + aman(pesan) + "</p>";
+  input.value = "";
+
+  try {
+    const hasil = await fetch("/chat", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({message: pesan})
+    });
+
+    const data = await hasil.json();
+    chat.innerHTML += "<p>ALZAH AI: " + aman(data.reply) + "</p>";
+  } catch {
+    chat.innerHTML += "<p>ALZAH AI: Server belum terhubung.</p>";
+  }
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function aman(teks) {
+  const div = document.createElement("div");
+  div.textContent = teks;
+  return div.innerHTML;
+}
+</script>
+
+</body>
+</html>
