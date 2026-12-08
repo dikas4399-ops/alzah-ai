@@ -48,13 +48,43 @@ button {
 
 <input id="pesan" placeholder="Tulis pesan...">
 <button onclick="kirim()">Kirim</button>
-
+  
+<audio id="alzahMusic" src="/music.mp3" loop></audio>
 <script>
 async function kirim() {
   const input = document.getElementById("pesan");
   const chat = document.getElementById("chat");
   const pesan = input.value.trim();
+  
+const perintah = pesan.toLowerCase();
 
+if (perintah.includes("open musik")) {
+  kontrolMusik("open musik");
+  chat.innerHTML += "<p>ALZAH AI: Musik diputar 🎵</p>";
+  input.value = "";
+  return;
+}
+
+if (perintah.includes("stop musik")) {
+  kontrolMusik("stop musik");
+  chat.innerHTML += "<p>ALZAH AI: Musik dihentikan ⏹️</p>";
+  input.value = "";
+  return;
+}
+
+if (perintah.includes("pause musik")) {
+  kontrolMusik("pause musik");
+  chat.innerHTML += "<p>ALZAH AI: Musik dijeda ⏸️</p>";
+  input.value = "";
+  return;
+}
+
+if (perintah.includes("lanjut musik")) {
+  kontrolMusik("lanjut musik");
+  chat.innerHTML += "<p>ALZAH AI: Musik dilanjutkan ▶️</p>";
+  input.value = "";
+  return;
+}
   if (!pesan) return;
 
   chat.innerHTML += "<p>Kamu: " + aman(pesan) + "</p>";
