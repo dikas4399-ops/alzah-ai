@@ -117,45 +117,35 @@ function aman(teks) {
   return div.innerHTML;
 }
   let hujanLove = null;
+let hujanLove = null;
 
 function efekLove() {
   if (hujanLove) return;
 
-  const warna = [
-    "#ff1744",
-    "#ff69b4",
-    "#ff1493",
-    "#d500f9",
-    "#9c27b0",
-    "#2196f3",
-    "#00bcd4",
-    "#00e676",
-    "#ffeb3b",
-    "#ff9800"
-  ];
+  const warna = ["#ff1744", "#ff69b4", "#d500f9", "#2196f3", "#00e676", "#ffeb3b"];
 
   hujanLove = setInterval(() => {
-    const hati = document.createElement("div");
+    for (let i = 0; i < 5; i++) {
+      const hati = document.createElement("div");
+      hati.textContent = "♥";
+      hati.style.position = "fixed";
+      hati.style.top = "-50px";
+      hati.style.left = Math.random() * 100 + "vw";
+      hati.style.color = warna[Math.floor(Math.random() * warna.length)];
+      hati.style.fontSize = "30px";
+      hati.style.zIndex = "999999";
+      hati.style.pointerEvents = "none";
+      hati.style.animation = "loveFall 8s linear forwards";
 
-    hati.textContent = "♥";
-    hati.style.position = "fixed";
-    hati.style.top = "-50px";
-    hati.style.left = Math.random() * 100 + "vw";
-    hati.style.color = warna[Math.floor(Math.random() * warna.length)];
-    hati.style.fontSize = (20 + Math.random() * 35) + "px";
-    hati.style.opacity = "0.9";
-    hati.style.pointerEvents = "none";
-    hati.style.zIndex = "999999";
-    hati.style.textShadow = "0 0 12px currentColor";
-    hati.style.animation = "loveFall 8s linear forwards";
-
-    document.body.appendChild(hati);
-
-    setTimeout(() => hati.remove(), 8500);
+      document.body.appendChild(hati);
+      setTimeout(() => hati.remove(), 8500);
+    }
   }, 100);
 }
+function efekLove() {
+  if (hujanLove) return;
 
-  const music = document.getElementById("alzahMusic");
+  nst music = document.getElementById("alzahMusic");
 
 async function kontrolMusik(perintah) {
   if (perintah.includes("open musik")) {
